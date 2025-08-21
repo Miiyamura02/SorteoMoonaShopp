@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorteo</title>
+
+  <!-- CSS directo en el HTML -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container { background: rgba(0,0,0,0.75); padding: 2rem; border-radius: 20px; text-align: center; }
+    input, button { width: 100%; padding: 10px; margin: 10px 0; border-radius: 10px; border: none; }
+    button { background: #2575fc; color: white; cursor: pointer; }
+    button:hover { background: #6a11cb; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎉 Inscripción al Sorteo 🎉</h1>
+    <form id="sorteoForm">
+      <input type="text" id="nombre" placeholder="Nombre completo" required>
+      <input type="tel" id="telefono" placeholder="Teléfono" required>
+      <button type="submit">Inscribirme</button>
+    </form>
+    <p id="mensaje"></p>
+  </div>
+
+  <!-- JS directo en el HTML -->
+  <script>
+    document.getElementById("sorteoForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const data = {
+        nombre: document.getElementById("nombre").value,
+        telefono: document.getElementById("telefono").value
+      };
+
+      try {
+        await fetch("https://script.google.com/macros/s/AKfycbzhQ0moc7Jdu3gndpNtodsw2xHnS4D6mMQiTFW16F7pbMriawURjJUP0fJk9KFpPh2Y/exec", {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        document.getElementById("mensaje").textContent = "✅ ¡Registro exitoso!";
+        document.getElementById("sorteoForm").reset();
+      } catch (error) {
+        document.getElementById("mensaje").textContent = "❌ Error al registrar.";
+      }
+    });
+  </script>
+</body>
+</html>
